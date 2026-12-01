@@ -12,6 +12,7 @@ it is allowed to touch.
 | [Doctor Appointment](skills/doctor-appointment/README.md) | Two chat assistants for a clinic: a **Patient Assistant** that books, moves and cancels a patient's own appointments, and a **Doctor Assistant** that runs the day's schedule, blocks time and sets hours, either as set appointment times or as a number of patients per day. Bookings live in Google Calendar + Sheets or on your computer. | Works with two test patients (Patient A and B). Real-patient use is blocked until identity and OS-level isolation are verified. |
 | [Drive Detox](skills/drive-detox/README.md) | A read-only audit of a folder or Google Drive: biggest files, stale files, duplicate groups, and a cleanup plan you approve before anything moves. | Local folders work out of the box. Drive needs a `drive.readonly` token or your own MCP connection. |
 | [Digital Twin](skills/digital-twin/README.md) | A personal brain on your computer with two agents: a **Twin Manager** you talk to (it reads your CV or notes, splits them into facts, asks which audience may know which type of information) and a **Twin** that answers other people as you, only from what you allowed. | Works end to end on Haiku. Evals: answers what the documents state, no leaks to the professional persona, no contact details or secrets stored ([report](skills/digital-twin/evals/REPORT.md)). |
+| [Talk Funny](skills/talk-funny/SKILL.md) | One skill file that turns an agent into the funny one in the chat: tag messages and say "reply to this" or "roast Rohan", and it sends back one punchy line that mocks them a little, built from their own words, in the voice of a big-ego character who runs the chat. Always light; length follows the request. | Single `SKILL.md`, no tools. Built on humour research (benign violation), Joe Toplyn's late-night joke method, the Digital Twin's humour rules and the owner's funny/not-funny ratings; hill-climbed with a blind Opus judge. |
 
 ## Doctor Appointment
 
@@ -64,6 +65,17 @@ Then run `claude` inside `manager-agent/` (you) or `twin-agent/` (other people).
 Each loads its own tools. Everything stays on your computer. The
 [guide](skills/digital-twin/README.md) covers personas, privacy settings and the
 evals.
+
+## Talk Funny
+
+Give an agent (for example a CatalEx agent) the
+[skill file](skills/talk-funny/SKILL.md) as its instructions. Then tag messages
+and say "reply to Priya", "roast Rohan" or "make this funnier". The agent's
+answer is the message itself, ready to post.
+
+Run the agent on Opus, with extended thinking on if your setup allows it. In
+blind tests the skill landed a real laugh several times as often on Opus as on
+Sonnet, and thinking helped a little more on Opus.
 
 ## Reach it through CatalEx
 
